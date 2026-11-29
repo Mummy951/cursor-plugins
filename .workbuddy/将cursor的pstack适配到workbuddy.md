@@ -11,6 +11,8 @@
 - 源目录 `pstack\skills` 共 **59 个技能**；本方案只处理下表列出的 **33 个**。
 - `setup-pstack` 经确认本轮不改造，其余 **32 个**为实际迁移对象。
 - 表外技能（`poteto-help`、`poteto-mode`、24 个 `principle-*`）不在本轮范围。
+- **补充（2026-11-29）**：用户追加要求迁移 `poteto-help` 与 24 个 `principle-*`，均已按同一规则完成，见「## 追加执行结果（2026-11-29）」。`poteto-mode` 与 `setup-pstack` 仍不改造。
+- **补充（2026-11-29，Cursor 字样）**：用户明确迁移目的是从 Cursor 适配 WorkBuddy，要求能改的 Cursor 字样改掉、不能改的保留并标记原因。据此新增步骤 8（见下）。
 - 进度与逐技能状态见 [迁移进度.md](迁移进度.md)。
 
 ## 其他要求
@@ -29,8 +31,9 @@
    - 要求"输出英文"的表述改为汉语或直接去掉——**按上下文逐处判断，不做硬编码字符串替换**。例如 `用平实的口语英语` → `用平实的口语`。技术术语（如 `Global English` 写作标准、`TLA+` 术语）保留。
 4. **保留 frontmatter 属性**：`icon`/`color`/`disable-model-invocation` 等属性全部原样保留，不做归一或删除；WorkBuddy 无法识别也不会有影响。
 5. **保留 Cursor 专有文本**：模型 slug、`generalPurpose`、`AskQuestion`、`Task`、`api2.cursor.sh`、Cursor 内置 `create-skill` 等按上下文保留原文，不改写。
-6. **表外依赖只标注不改动**：对 `poteto-mode`、`principle-*` 等表外技能的依赖，只在进度表/下表中标注，不改写技能正文的相关内容。
+6. **表外依赖只标注不改动**：对 `poteto-mode` 等表外技能的依赖，只在进度表/下表中标注，不改写技能正文的相关内容。（`principle-*` 已于 2026-11-29 纳入迁移，不再是表外依赖。）
 7. **不做冒烟验证**：以文件检查为准，不实际调用/运行技能。
+8. **Cursor 字样按"能改则改、不能改则标记"处理（2026-11-29 追加）**：用户目的是从 Cursor 迁移适配 WorkBuddy。描述性/生态介绍类 Cursor 文字（如"为 Cursor 构建"、"可在 Claude Code 安装"、"Cursor 的文档"、"Cursor 内置"）改为 WorkBuddy 视角或宿主中性表述；真实外链（如 GitHub/Cursor 文档 URL）、真实插件名（如 `cursor-team-kit`）、宿主内置命令名（`add-plugin`）、代码标识符（`subagent_type` 等）及规则 5 点名的专有文本保留，并在进度文档「Cursor 字样保留清单」逐条记录原因。
 
 ## 完成标准
 
@@ -90,3 +93,28 @@
 | 把已完成任务带来的经验转化为 skill 修改 | [`/reflect`](skills/reflect/SKILL.md) | 完成 | — |
 | 防止 agent 在本仓库中重复同样的错误 | [`/correct`](skills/correct/SKILL.md) | 完成 | — |
 | 构建一个页面，其按钮通过 webhook 唤醒 Grok Bot | [`/make-bot-ui`](skills/make-bot-ui/SKILL.md) | 完成 | — |
+| 在 pstack 中找到方向 | [`/poteto-help`](skills/poteto-help/SKILL.md) | 完成（2026-11-29 追加） | poteto-mode [表外], principle-*（已迁移）, setup-pstack（不改造）, 表内其余 32 个技能（路由表全量引用） |
+| 从前提质疑一个假设 | [`/principle-attack-the-premise`](skills/principle-attack-the-premise/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 在边界处约束数据形态 | [`/principle-boundary-discipline`](skills/principle-boundary-discipline/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 构建可复用的杠杆而非一次性修补 | [`/principle-build-the-lever`](skills/principle-build-the-lever/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 把经验固化进结构与约束 | [`/principle-encode-lessons-in-structure`](skills/principle-encode-lessons-in-structure/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 穷举设计空间再收敛 | [`/principle-exhaust-the-design-space`](skills/principle-exhaust-the-design-space/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 先按使用体验取舍 | [`/principle-experience-first`](skills/principle-experience-first/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 解释数字从何而来 | [`/principle-explain-the-number`](skills/principle-explain-the-number/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 修复根因而非症状 | [`/principle-fix-root-causes`](skills/principle-fix-root-causes/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 从第一性原理重新设计 | [`/principle-redesign-from-first-principles`](skills/principle-redesign-from-first-principles/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 在序列化共享状态前先做分离 | [`/principle-separate-before-serializing-shared-state`](skills/principle-separate-before-serializing-shared-state/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 证明它确实可用，而非依赖代理指标 | [`/principle-prove-it-works`](skills/principle-prove-it-works/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 打好基础再往上建 | [`/principle-foundational-thinking`](skills/principle-foundational-thinking/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 保护上下文窗口 | [`/principle-guard-the-context-window`](skills/principle-guard-the-context-window/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 用懒惰协议推迟不必要的工作 | [`/principle-laziness-protocol`](skills/principle-laziness-protocol/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 让操作幂等 | [`/principle-make-operations-idempotent`](skills/principle-make-operations-idempotent/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 先迁移调用方再删除旧 API | [`/principle-migrate-callers-then-delete-legacy-apis`](skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 降低读者负担 | [`/principle-minimize-reader-load`](skills/principle-minimize-reader-load/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 建模领域而非照搬需求 | [`/principle-model-the-domain`](skills/principle-model-the-domain/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 可逆工作不等待人类 | [`/principle-never-block-on-the-human`](skills/principle-never-block-on-the-human/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 以结果而非步骤为导向 | [`/principle-outcome-oriented-execution`](skills/principle-outcome-oriented-execution/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 把可验证单元串成序列 | [`/principle-sequence-verifiable-units`](skills/principle-sequence-verifiable-units/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 先做减法再做加法 | [`/principle-subtract-before-you-add`](skills/principle-subtract-before-you-add/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 测试行为而非实现 | [`/principle-test-behavior-not-implementation`](skills/principle-test-behavior-not-implementation/SKILL.md) | 完成（2026-11-29 追加） | — |
+| 用类型系统约束纪律 | [`/principle-type-system-discipline`](skills/principle-type-system-discipline/SKILL.md) | 完成（2026-11-29 追加） | — |
