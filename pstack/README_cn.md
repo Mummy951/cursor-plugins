@@ -143,6 +143,7 @@ morning.
 | [`/setup-pstack`](./skills/setup-pstack/SKILL.md) | 你想选择 pstack 每个角色使用哪个模型。它会检测你的模型并写入一条配置规则。 |
 | [`/reflect`](./skills/reflect/SKILL.md) | 一个长任务落地了，你想把其中的做法记录为一次技能编辑。 |
 | [`/correct`](./skills/correct/SKILL.md) | 你一直在为同样的错误纠正 agent。它从历史中挖掘错误类别，在最高有效层级修复每一类（先是架构，然后是类型、lint 和 ci，再是测试，文档最后），并维护一张表格，把每条规则与强制执行它的手段配对。 |
+| [`/no-prose`](./skills/no-prose/SKILL.md) | 你想削减面向 agent 的 Markdown 冗余。它盘点文档、规则和技能，用代码、类型、lint 或测试替代可执行主张，删除无效散文，并剔除未通过盲测消融的残留文本。 |
 | [`/teach`](./skills/teach/SKILL.md) | 你想真正理解一个改动或子系统，而不只是要一份摘要。它运行 how + why，并编织出一份朴素的解释，用图表一步步构建起来。 |
 | [`/tdd`](./skills/tdd/SKILL.md) | 你在修复一个 bug，并且有一条低成本的本地测试路径。先写失败的测试，再写修复。 |
 | [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | 你跑了一个基准测试，或测量到一次加速或性能回退。在你报告或据此行动之前，它会审查这个数字（限速器、调优、错误、重复运行、端到端相关性）。 |
@@ -154,7 +155,7 @@ morning.
 | [`/maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | 你的验证技能的功能映射已经与应用脱节。源头扫描 + 一次实际运行，最多提交一个经过证实的修正 PR。 |
 | [`/create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | 测试无法触及会破坏竞态、重试、状态机、解析器或 unsafe 代码的情况。它用合适的工具验证一个属性，并生成一个项目本地的技能，在每次改动时重新检查。 |
 | [`/maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | 自上次检查以来，你的形式化验证所覆盖的代码发生了变化。它更新模型、测试框架或属性以匹配代码，重新运行，并说明每次失败是验证本身的偏移还是代码中的 bug。 |
-| [`/statechart`](./skills/statechart/SKILL.md) | 负责该行为的人需要看到它，而不是读规格说明。它检查一个 tla+ 模型，把用户看到的内容画成 mermaid 状态图，标出每个违反规则的状态，并给出到达每个状态的最短路径。 |
+| [`/statechart`](./skills/statechart/SKILL.md) | 负责该行为或证明的人需要看到它，而不是读规格说明。它检查一个 tla+ 模型或 lean 4 证明，画成 mermaid 图，标出每个规则破坏点或未证明缺口，并给出到达每个位置的最短路径。 |
 | [`/unslop`](./skills/unslop/SKILL.md) | 你在清理文字。它会去除 AI 痕迹。 |
 | [`/bro`](./skills/bro/SKILL.md) | 你想用朴素的人类语言重述上一条消息，不要术语。 |
 | [`/technical-writing`](./skills/technical-writing/SKILL.md) | 用于文档、RFC、readme、PR 描述、提交信息的分层文档标准（Diátaxis + Google developer style + STE + Global English）。 |
@@ -203,6 +204,7 @@ unslop:            can we unslop and tighten the new changes?
 reflect:           /reflect that took too long. capture what we learned so the next run doesn't
                    repeat it.
 correct:           /correct
+no-prose:          /no-prose
 show-me-your-work: /show-me-your-work keep a decision trail i can review when i'm back.
 automate-me:       /automate-me
 help:              /poteto-help which skill should i use to review this branch?

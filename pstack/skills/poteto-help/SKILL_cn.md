@@ -90,7 +90,7 @@ pstack 是为 Cursor 构建的，它也可以安装在 Claude Code 中：先用 
 | 让 verification skill 及其功能地图与应用重新保持一致 | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | 形式化验证竞态、不变量或测试很少触及的其他属性 | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | 在其覆盖的代码变更后让形式化验证重新保持一致，并弄清失败是漂移还是 bug | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
-| 向 PM 或设计师展示用户所见内容的图表，该图表由 TLA+ 模型校验，并给出通往每个违反规则状态的最短路径 | [`/statechart`](../statechart/SKILL.md) |
+| 把 TLA+ 模型或 Lean 4 证明画成 Mermaid 图，并给出通往每个规则破坏点或未证明缺口的最短路径 | [`/statechart`](../statechart/SKILL.md) |
 | 在报告或依据某个性能数字采取行动之前对其进行审查 | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | 执行大型或跨领域的改动，或需要暂离后再审查的改动 | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | 在一次运行期间维护决策日志，并在之后回顾它 | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
@@ -98,6 +98,7 @@ pstack 是为 Cursor 构建的，它也可以安装在 Claude Code 中：先用 
 | 把他们自己的工作习惯变成个人 mode skill | [`/automate-me`](../automate-me/SKILL.md) |
 | 把已完成任务带来的经验转化为 skill 修改 | [`/reflect`](../reflect/SKILL.md) |
 | 防止 agent 在本仓库中重复同样的错误 | [`/correct`](../correct/SKILL.md) |
+| 审查面向 agent 的散文，用代码和检查替代可强制执行的规则，并通过盲测消融裁剪其余内容 | [`/no-prose`](../no-prose/SKILL.md) |
 | 构建一个页面，其按钮通过 webhook 唤醒 Grok Bot | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | 在 pstack 中找到方向 | `/poteto-help` |
 
@@ -110,6 +111,7 @@ pstack 是为 Cursor 构建的，它也可以安装在 Claude Code 中：先用 
 - `/interrogate` 审查 diff。`/blast-radius` 寻找 diff 之外的破坏，并证明使改动安全的那一个事实。
 - `/recall` 在最近的多个对话中重建上下文。`/ketchup` 只覆盖本对话中自用户上一条消息以来的内容。恢复某个特定对话或分支属于 Session pickup playbook。
 - `/figure-it-out` 设计一次严谨的运行。Autonomous run playbook 会驱动一个任务直到达成完成条件。
+- `/correct` 从反复出现的 agent 错误出发，把修复固化下来。`/no-prose` 自上而下审查现有文档、规则和技能，删除未通过盲测消融的散文。
 
 不在 pstack 中：
 

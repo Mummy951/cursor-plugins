@@ -7,6 +7,7 @@
 - `/poteto-mode read <thread>. 用你自己的话、以简单直白的英语重述根本问题。`
 - `/in-your-own-words <long or messy ask>`
 - `/sharpen <the prompt you're about to send>`
+- `/reframe <what you're building, in your own words>`
 - `/poteto-mode investigate why <symptom>. 告诉我我们所知道的、你使用的数据，以及你最好的假设。暂时不要改动任何代码。`
 - `用 /how 理解 <subsystem>。然后用 /why 找出它最近为什么会坏。`
 - `/recall 我上周在 <topic> 上的工作，然后阅读 <issue>。`
@@ -34,6 +35,7 @@
 ## 审查与发布
 
 - `/interrogate 整个分支，但要持怀疑态度。暂时不要改动任何东西。除非是真正的 bug 或回归，否则不要吹毛求疵。` 也请阅读 Dropped 列表。
+- `/no-prose <dir or repo>` 审查面向 agent 的 Markdown，把可强制执行的规则固化为代码和 lint，其余通过盲测消融裁剪。
 - `/create-formal-verification-skill 证明 <property> 在 <module> 中成立，即使 <steps> 交错或重试。` 在该代码合并或重构之后：`/maintain-formal-verification-skill`。
 - `/swarm 检查 <dir> 下的每个包是否符合其检查脚本。每个包一个 worker。一份报告。`
 - `/poteto-mode 打开 pr。提交要小而有序，描述中要有证据。`
